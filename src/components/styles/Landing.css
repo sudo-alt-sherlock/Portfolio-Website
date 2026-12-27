@@ -218,7 +218,7 @@
 }
 h2.landing-info-h2 {
   color: #c481ff;
-  font-size: clamp(24px, 2.7vw, 46px);
+  font-size: clamp(20px, 2.2vw, 40px);
   width: auto;
   margin: 6px 0 0 0;
   font-family: "Geist", sans-serif;
@@ -279,7 +279,7 @@ h2.landing-info-h2 {
     line-height: 1.15;
   }
   h2.landing-info-h2 {
-    font-size: clamp(26px, 2.8vw, 48px);
+    font-size: clamp(22px, 2.3vw, 42px);
   }
 }
 @media screen and (min-width: 1025px) {
@@ -344,6 +344,6 @@ h2.landing-info-h2 {
     line-height: 1.15;
   }
   h2.landing-info-h2 {
-    font-size: clamp(34px, 3vw, 56px);
+    font-size: clamp(28px, 2.5vw, 46px);
   }
 }
