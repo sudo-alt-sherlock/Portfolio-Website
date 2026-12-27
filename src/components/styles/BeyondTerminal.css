@@ -2,12 +2,30 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
+  height: 100dvh;
   overflow-y: auto;
   overflow-x: hidden;
-  min-height: 100vh;
+  -webkit-overflow-scrolling: touch;
   background-color: var(--backgroundColor);
   color: #eae5ec;
   padding-bottom: 100px;
+}
+
+.beyond-reveal,
+.beyond-card,
+.beyond-value-card,
+.beyond-timeline-item {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.beyond-reveal.is-visible,
+.beyond-card.is-visible,
+.beyond-value-card.is-visible,
+.beyond-timeline-item.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .beyond-glow-1,
@@ -323,6 +341,39 @@
 }
 
 @media only screen and (max-width: 768px) {
+  .beyond-topbar {
+    padding: 14px 0;
+  }
+  .beyond-back-btn {
+    padding: 8px 13px;
+    font-size: 13px;
+  }
+  .beyond-topbar-tag {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+  .beyond-header {
+    padding: 20px 0 32px;
+  }
+  .beyond-lead {
+    font-size: 15px;
+  }
+  .beyond-block {
+    padding: 36px 0;
+  }
+  .beyond-prose p {
+    font-size: 15px;
+    line-height: 1.68;
+  }
+  .beyond-card {
+    padding: 20px;
+  }
+  .beyond-quote {
+    padding: 22px;
+  }
+  .beyond-quote p {
+    font-size: 17px;
+  }
   .beyond-card-grid,
   .beyond-values-grid,
   .beyond-gallery-grid {

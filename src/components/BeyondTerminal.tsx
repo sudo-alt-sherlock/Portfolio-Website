@@ -1,9 +1,6 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import "./styles/BeyondTerminal.css";
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface BeyondTerminalProps {
   onBack: () => void;
@@ -16,75 +13,57 @@ const BeyondTerminal = ({ onBack }: BeyondTerminalProps) => {
     const scroller = wrapperRef.current;
     if (!scroller) return;
 
+    // Lock body scroll while overlay is open so mobile touch scrolling stays inside .beyond-wrapper
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
     const ctx = gsap.context(() => {
       gsap.from(".beyond-hero-anim", {
-        y: 36,
-        opacity: 0,
-        duration: 0.85,
-        stagger: 0.12,
-        ease: "power3.out",
-      });
-
-      gsap.utils.toArray<HTMLElement>(".beyond-reveal").forEach((el) => {
-        gsap.from(el, {
-          y: 32,
-          opacity: 0,
-          duration: 0.75,
-          ease: "power2.out",
-          scrollTrigger: {
-            trigger: el,
-            scroller,
-            start: "top 85%",
-            once: true,
-          },
-        });
-      });
-
-      gsap.from(".beyond-card", {
         y: 28,
         opacity: 0,
-        duration: 0.65,
-        stagger: 0.12,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".beyond-card-grid",
-          scroller,
-          start: "top 85%",
-          once: true,
-        },
-      });
-
-      gsap.from(".beyond-value-card", {
-        scale: 0.94,
-        y: 20,
-        opacity: 0,
-        duration: 0.55,
-        stagger: 0.08,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".beyond-values-grid",
-          scroller,
-          start: "top 85%",
-          once: true,
-        },
-      });
-
-      gsap.from(".beyond-timeline-item", {
-        x: -24,
-        opacity: 0,
-        duration: 0.6,
+        duration: 0.75,
         stagger: 0.1,
-        ease: "power2.out",
-        scrollTrigger: {
-          trigger: ".beyond-timeline",
-          scroller,
-          start: "top 85%",
-          once: true,
-        },
+        ease: "power3.out",
+        clearProps: "transform,opacity",
       });
     }, wrapperRef);
 
-    return () => ctx.revert();
+    // Use native IntersectionObserver (works reliably on iOS/Android inside fixed scroll containers)
+    const revealTargets = Array.from(
+      scroller.querySelectorAll<HTMLElement>(
+        ".beyond-reveal, .beyond-card, .beyond-value-card, .beyond-timeline-item"
+      )
+    );
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        root: scroller,
+        threshold: 0.05,
+        rootMargin: "0px 0px 40px 0px",
+      }
+    );
+
+    revealTargets.forEach((el) => observer.observe(el));
+
+    // Safety fallback: ensure all sections are visible if observer doesn't fire on edge viewports
+    const fallbackTimer = setTimeout(() => {
+      revealTargets.forEach((el) => el.classList.add("is-visible"));
+    }, 1200);
+
+    return () => {
+      clearTimeout(fallbackTimer);
+      observer.disconnect();
+      ctx.revert();
+      document.body.style.overflow = prevOverflow;
+    };
   }, []);
 
   const story = [
