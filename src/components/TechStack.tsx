@@ -12,47 +12,23 @@ import {
   RapierRigidBody,
 } from "@react-three/rapier";
 
-const techItems = [
-  { label: "Networking", accent: "#c2a4ff" },
-  { label: "VMware", accent: "#93c5fd" },
-  { label: "Linux", accent: "#fcd34d" },
-  { label: "Crypto", accent: "#6ee7b7" },
-  { label: "FTK Imager", accent: "#f9a8d4" },
-  { label: "Sherlock", accent: "#c2a4ff" },
-  { label: "OSINT", accent: "#67e8f9" },
-  { label: "Autopsy", accent: "#fda4af" },
+const textureLoader = new THREE.TextureLoader();
+const imageUrls = [
+  "/images/tech/linux.png",
+  "/images/tech/ftk.png",
+  "/images/tech/autopsy.png",
+  "/images/tech/networking.png",
+  "/images/tech/crypto.jpg",
+  "/images/tech/vmware.png",
+  "/images/tech/sherlock.png",
+  "/images/tech/osint.png",
 ];
 
-function createTechTexture(label: string, accent: string): THREE.CanvasTexture {
-  const canvas = document.createElement("canvas");
-  canvas.width = 512;
-  canvas.height = 512;
-  const ctx = canvas.getContext("2d")!;
-
-  // Clean light-neutral sphere base matching original 3D sphere look
-  ctx.fillStyle = "#f4f2f7";
-  ctx.fillRect(0, 0, 512, 512);
-
-  // Subtle accent band
-  ctx.fillStyle = accent;
-  ctx.fillRect(0, 212, 512, 88);
-
-  // Crisp dark text centered on the sphere equator
-  ctx.fillStyle = "#0b080c";
-  ctx.font = "700 54px Geist, Inter, sans-serif";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(label, 256, 256);
-
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  texture.needsUpdate = true;
-  return texture;
-}
-
-const textures = techItems.map((item) =>
-  createTechTexture(item.label, item.accent)
-);
+const textures = imageUrls.map((url) => {
+  const tex = textureLoader.load(url);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+});
 
 const sphereGeometry = new THREE.SphereGeometry(1, 28, 28);
 
