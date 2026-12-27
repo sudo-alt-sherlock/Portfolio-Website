@@ -225,6 +225,12 @@ h2.landing-info-h2 {
   font-weight: 600;
   position: relative;
 }
+.landing-h2-1,
+.landing-h2-2,
+.landing-h2-info,
+.landing-h2-info-1 {
+  white-space: nowrap;
+}
 .landing-h2-2 {
   position: absolute;
   top: 0;
