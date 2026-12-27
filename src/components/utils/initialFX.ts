@@ -26,12 +26,12 @@ export function initialFX() {
     { opacity: 0, y: 80, filter: "blur(5px)" },
     {
       opacity: 1,
-      duration: 1.2,
+      duration: 1.8,
       filter: "blur(0px)",
       ease: "power3.inOut",
       y: 0,
-      stagger: 0.025,
-      delay: 0.3,
+      stagger: 0.04,
+      delay: 0.4,
     }
   );
 
@@ -43,12 +43,12 @@ export function initialFX() {
     { opacity: 0, y: 80, filter: "blur(5px)" },
     {
       opacity: 1,
-      duration: 1.2,
+      duration: 1.8,
       filter: "blur(0px)",
       ease: "power3.inOut",
       y: 0,
-      stagger: 0.025,
-      delay: 0.3,
+      stagger: 0.04,
+      delay: 0.4,
     }
   );
 
@@ -83,19 +83,19 @@ export function initialFX() {
 }
 
 function LoopText(Text1: SplitText, Text2: SplitText) {
-  var tl = gsap.timeline({ repeat: -1, repeatDelay: 1 });
-  const delay = 4;
-  const delay2 = delay * 2 + 1;
+  var tl = gsap.timeline({ repeat: -1, repeatDelay: 1.5 });
+  const delay = 5.5;
+  const delay2 = delay * 2 + 1.5;
 
   tl.fromTo(
     Text2.chars,
     { opacity: 0, y: 80 },
     {
       opacity: 1,
-      duration: 1.2,
+      duration: 1.7,
       ease: "power3.inOut",
       y: 0,
-      stagger: 0.1,
+      stagger: 0.14,
       delay: delay,
     },
     0
@@ -104,10 +104,10 @@ function LoopText(Text1: SplitText, Text2: SplitText) {
       Text1.chars,
       { y: 80 },
       {
-        duration: 1.2,
+        duration: 1.7,
         ease: "power3.inOut",
         y: 0,
-        stagger: 0.1,
+        stagger: 0.14,
         delay: delay2,
       },
       1
@@ -117,9 +117,9 @@ function LoopText(Text1: SplitText, Text2: SplitText) {
       { y: 0 },
       {
         y: -80,
-        duration: 1.2,
+        duration: 1.7,
         ease: "power3.inOut",
-        stagger: 0.1,
+        stagger: 0.14,
         delay: delay,
       },
       0
@@ -128,9 +128,9 @@ function LoopText(Text1: SplitText, Text2: SplitText) {
       Text2.chars,
       {
         y: -80,
-        duration: 1.2,
+        duration: 1.7,
         ease: "power3.inOut",
-        stagger: 0.1,
+        stagger: 0.14,
         delay: delay2,
       },
       1

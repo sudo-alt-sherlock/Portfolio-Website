@@ -21,8 +21,8 @@ const BeyondTerminal = ({ onBack }: BeyondTerminalProps) => {
       gsap.from(".beyond-hero-anim", {
         y: 28,
         opacity: 0,
-        duration: 0.75,
-        stagger: 0.1,
+        duration: 1.15,
+        stagger: 0.16,
         ease: "power3.out",
         clearProps: "transform,opacity",
       });

@@ -17,7 +17,7 @@
 .beyond-timeline-item {
   opacity: 0;
   transform: translateY(22px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition: opacity 0.95s ease, transform 0.95s ease;
 }
 
 .beyond-reveal.is-visible,
